@@ -1,7 +1,7 @@
 import React from 'react';
-import { BookOpen, BookMarked, Library, Sparkles, Compass, Bookmark } from 'lucide-react';
+import { BookOpen, BookMarked, Library, Sparkles, Bookmark } from 'lucide-react';
 
-type ActiveTabId = 'surah' | 'reader' | 'hadith' | 'tajwid' | 'qibla' | 'saved';
+type ActiveTabId = 'surah' | 'reader' | 'hadith' | 'tajwid' | 'saved';
 
 interface MobileBottomNavProps {
   activeTab: ActiveTabId;
@@ -18,7 +18,6 @@ const MOBILE_TABS: Array<{
   { id: 'reader', label: 'Baca', ariaLabel: 'Baca Quran', Icon: BookMarked },
   { id: 'hadith', label: 'Hadits', ariaLabel: 'Ensiklopedia Hadits', Icon: Library },
   { id: 'tajwid', label: 'Tajwid', ariaLabel: 'Panduan Tajwid', Icon: Sparkles },
-  { id: 'qibla', label: 'Kiblat', ariaLabel: 'Kompas Arah Kiblat', Icon: Compass },
   { id: 'saved', label: 'Riwayat', ariaLabel: 'Tersimpan dan Riwayat', Icon: Bookmark }
 ];
 
@@ -26,9 +25,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ activeTab, set
   return (
     <nav
       aria-label="Navigasi Utama Seluler dan Tablet"
-      className="lg:hidden fixed bottom-0 md:bottom-4 inset-x-0 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-[640px] z-40 bg-white/95 dark:bg-slate-950/95 [body.theme-sepia_&]:bg-[#fbf5e8]/95 backdrop-blur-md border-t md:border border-slate-200/80 dark:border-slate-800/80 [body.theme-sepia_&]:border-[#e8dec9] md:rounded-2xl md:shadow-xl pb-[env(safe-area-inset-bottom)] md:pb-0"
+      className="lg:hidden fixed bottom-0 md:bottom-4 inset-x-0 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-[580px] z-40 bg-white/95 dark:bg-slate-950/95 [body.theme-sepia_&]:bg-[#fbf5e8]/95 backdrop-blur-md border-t md:border border-slate-200/80 dark:border-slate-800/80 [body.theme-sepia_&]:border-[#e8dec9] md:rounded-2xl md:shadow-xl pb-[env(safe-area-inset-bottom)] md:pb-0"
     >
-      <div className="grid grid-cols-6 items-center h-14 px-0.5 md:px-2 md:gap-1">
+      <div className="grid grid-cols-5 items-center h-14 px-1 md:px-2 md:gap-1">
         {MOBILE_TABS.map(({ id, label, ariaLabel, Icon }) => {
           const isActive = activeTab === id;
           return (

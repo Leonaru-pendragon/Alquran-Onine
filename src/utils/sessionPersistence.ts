@@ -14,7 +14,7 @@ import {
   sanitizeUserInput
 } from './security.ts';
 
-export type AppTabId = 'surah' | 'reader' | 'hadith' | 'tajwid' | 'qibla' | 'saved';
+export type AppTabId = 'surah' | 'reader' | 'hadith' | 'tajwid' | 'saved';
 export type TajwidSubTab = 'pelajaran' | 'soal-buku' | 'lab' | 'kuis' | 'pdf';
 export type SavedSubTab = 'dashboard' | 'bookmarks' | 'history';
 
@@ -47,7 +47,7 @@ export interface PersistedAudioSession extends AudioTrackTarget {
 export const NAV_STATE_STORAGE_KEY = 'quran_nav_state_v1';
 export const AUDIO_SESSION_STORAGE_KEY = 'quran_audio_state_v1';
 
-const VALID_APP_TABS: readonly AppTabId[] = ['surah', 'reader', 'hadith', 'tajwid', 'qibla', 'saved'];
+const VALID_APP_TABS: readonly AppTabId[] = ['surah', 'reader', 'hadith', 'tajwid', 'saved'];
 const VALID_TAJWID_TABS: readonly TajwidSubTab[] = ['pelajaran', 'soal-buku', 'lab', 'kuis', 'pdf'];
 const VALID_SAVED_TABS: readonly SavedSubTab[] = ['dashboard', 'bookmarks', 'history'];
 
@@ -96,8 +96,6 @@ export function serializeNavHash(state: Pick<
         : 'pelajaran';
       return sec !== 'pelajaran' ? `#/tajwid/${sec}` : '#/tajwid';
     }
-    case 'qibla':
-      return '#/kiblat';
     case 'saved': {
       const sub = VALID_SAVED_TABS.includes(state.savedSubTab)
         ? state.savedSubTab
@@ -159,10 +157,6 @@ export function parseNavHash(rawHash: string): Partial<PersistedNavigationState>
       activeTab: 'tajwid',
       tajwidSection: VALID_TAJWID_TABS.includes(rawSec) ? rawSec : 'pelajaran'
     };
-  }
-
-  if (head === 'kiblat' || head === 'qibla' || head === 'kompas') {
-    return { activeTab: 'qibla' };
   }
 
   if (head === 'riwayat' || head === 'saved' || head === 'tersimpan') {
