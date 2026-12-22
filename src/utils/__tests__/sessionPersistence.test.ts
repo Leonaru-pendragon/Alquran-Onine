@@ -89,6 +89,17 @@ test('serializeNavHash & parseNavHash round-trip all primary views and sub-views
     activeTab: 'saved',
     savedSubTab: 'bookmarks'
   });
+
+  assert.equal(
+    serializeNavHash({
+      ...DEFAULT_NAVIGATION_STATE,
+      activeTab: 'qibla'
+    }),
+    '#/kiblat'
+  );
+  assert.deepEqual(parseNavHash('#/kiblat'), { activeTab: 'qibla' });
+  assert.deepEqual(parseNavHash('#/qibla'), { activeTab: 'qibla' });
+  assert.deepEqual(parseNavHash('#/kompas'), { activeTab: 'qibla' });
 });
 
 test('parseNavHash clamps out-of-range ayah numbers and rejects empty/unknown hashes', () => {

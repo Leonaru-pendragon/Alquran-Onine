@@ -4,6 +4,7 @@ import { SurahListView } from './components/SurahListView';
 import { SurahReaderView } from './components/SurahReaderView';
 import { HadithExplorerView } from './components/HadithExplorerView';
 import { TajwidGuideView } from './components/TajwidGuideView';
+import { QiblaCompassView } from './components/QiblaCompassView';
 import { SavedAndHistoryView } from './components/SavedAndHistoryView';
 import { AudioPlayerBar, PlayingAudioState } from './components/AudioPlayerBar';
 import { SettingsModal } from './components/SettingsModal';
@@ -751,6 +752,8 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'qibla' && <QiblaCompassView />}
+
         {activeTab === 'saved' && (
           <SavedAndHistoryView
             bookmarks={bookmarks}
@@ -843,6 +846,10 @@ export default function App() {
             <span aria-hidden="true">·</span>
             <button onClick={() => handleNavigateTab('tajwid')} className="hover:underline cursor-pointer">
               Kaidah Tajwid
+            </button>
+            <span aria-hidden="true">·</span>
+            <button onClick={() => handleNavigateTab('qibla')} className="hover:underline cursor-pointer">
+              Arah Kiblat (MUI)
             </button>
           </div>
         </div>

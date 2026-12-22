@@ -3,8 +3,8 @@ import { Moon, Sun, Coffee, Settings2, Search, Mic, Download } from 'lucide-reac
 import { ReadingTheme } from '../types/quran';
 
 interface NavbarProps {
-  activeTab: 'surah' | 'reader' | 'hadith' | 'tajwid' | 'saved';
-  setActiveTab: (tab: 'surah' | 'reader' | 'hadith' | 'tajwid' | 'saved') => void;
+  activeTab: 'surah' | 'reader' | 'hadith' | 'tajwid' | 'qibla' | 'saved';
+  setActiveTab: (tab: 'surah' | 'reader' | 'hadith' | 'tajwid' | 'qibla' | 'saved') => void;
   theme: ReadingTheme;
   setTheme: (theme: ReadingTheme) => void;
   onOpenSettings: () => void;
@@ -61,7 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
 
         {/* Zone 2: Clean single-line navigation links (visible on iPad Landscape & Desktop 1024px+) */}
-        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-7 text-[13px] xl:text-sm font-medium">
+        <nav className="hidden lg:flex items-center gap-3 xl:gap-6 text-[13px] xl:text-sm font-medium">
           <button
             onClick={() => setActiveTab('surah')}
             className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
@@ -107,6 +107,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           <button
+            onClick={() => setActiveTab('qibla')}
+            className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
+              activeTab === 'qibla'
+                ? 'text-emerald-600 dark:text-emerald-400 font-semibold border-b-2 border-emerald-600 dark:border-emerald-400'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 [body.theme-sepia_&]:text-[#5c4a36]'
+            }`}
+          >
+            Arah Kiblat
+          </button>
+
+          <button
             onClick={() => setActiveTab('saved')}
             className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
               activeTab === 'saved'
@@ -114,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 [body.theme-sepia_&]:text-[#5c4a36]'
             }`}
           >
-            Tersimpan & Riwayat
+            Riwayat
           </button>
         </nav>
 
